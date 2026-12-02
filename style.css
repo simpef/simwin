@@ -1,0 +1,204 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#app { height: 100%; user-select: none; }
+button { font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+#reset { position: fixed; right: 8px; bottom: 8px; z-index: 99; width: 28px; height: 28px; border-radius: 50%;
+  background: #222; color: #fff; border: 1px solid #555; opacity: .25; }
+#reset:hover { opacity: 1; }
+
+/* ---------- Power / terminal ---------- */
+.power { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  color: #999; font: 18px 'Segoe UI', system-ui, sans-serif; cursor: pointer; text-align: center; }
+.power div { font-size: 72px; color: #0a84ff; }
+.power small { color: #666; max-width: 520px; line-height: 1.5; }
+.term { height: 100%; padding: 16px; color: #c0c0c0; font: 16px/1.4 Consolas, 'Courier New', monospace; white-space: pre-wrap; }
+.blink::after { content: '_'; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- POST ---------- */
+.post { height: 100%; padding: 24px; position: relative; color: #ccc; font: 16px/1.5 Consolas, 'Courier New', monospace; }
+.post-logo { font-size: 34px; font-weight: bold; color: #e33; margin-bottom: 16px; }
+.post pre { font: inherit; }
+.post-bottom { position: absolute; left: 24px; bottom: 24px; }
+.post b { color: #fff; }
+
+/* ---------- BIOS (estilo Aptio) ---------- */
+.bios { height: 100%; display: flex; flex-direction: column; background: #0000a8; color: #fff;
+  font: 16px/1.5 Consolas, 'Courier New', monospace; }
+.b-title, .b-foot { text-align: center; padding: 2px; }
+.b-tabs { display: flex; gap: 4px; padding: 0 16px; }
+.b-tabs span { padding: 0 12px; }
+.b-tabs .on { background: #c0c0c0; color: #0000a8; }
+.b-body { flex: 1; display: flex; background: #c0c0c0; color: #0000a8; margin: 0 8px; }
+.b-main { flex: 2; padding: 12px 16px; border-right: 2px solid #0000a8; }
+.b-help { flex: 1; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+.b-keys { border-top: 1px solid #0000a8; padding-top: 8px; white-space: pre; }
+.b-row { display: flex; justify-content: space-between; padding: 0 4px; }
+.b-row.info { color: #333; }
+.b-row.sel { background: #0000a8; color: #fff; }
+.b-head { margin-top: 12px; color: #000; font-weight: bold; }
+.b-pop { position: fixed; inset: 0; display: grid; place-items: center; }
+.b-box { min-width: 340px; padding: 8px 16px 12px; background: #0000a8; color: #fff; border: 3px double #fff; box-shadow: 8px 8px 0 #000; }
+.b-box h4 { text-align: center; font-weight: normal; border-bottom: 1px solid #fff; margin-bottom: 8px; }
+.b-box .opt { padding: 0 8px; }
+.b-box .opt.sel { background: #c0c0c0; color: #0000a8; }
+.b-btns { display: flex; justify-content: center; gap: 24px; margin-top: 12px; }
+
+/* ---------- Logo / spinner ---------- */
+.winlogo { width: 110px; height: 110px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.winlogo i { background: linear-gradient(135deg, #2bb5ff, #0067c0); }
+.winlogo.small { width: 48px; height: 48px; gap: 3px; }
+.winlogo.tiny { width: 20px; height: 20px; gap: 2px; }
+.spinner { position: relative; width: 48px; height: 48px; }
+.spinner i { position: absolute; inset: 0; animation: orbit 2.2s infinite cubic-bezier(.5, .1, .5, .9); }
+.spinner i::after { content: ''; position: absolute; left: 50%; top: 0; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #fff; }
+.spinner.dark i::after { background: #0067c0; }
+.spinner i:nth-child(2) { animation-delay: .12s; } .spinner i:nth-child(3) { animation-delay: .24s; }
+.spinner i:nth-child(4) { animation-delay: .36s; } .spinner i:nth-child(5) { animation-delay: .48s; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+.boot-win { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 70px;
+  color: #fff; font: 18px 'Segoe UI', system-ui, sans-serif; background: #000; }
+.boot-win p { min-height: 1.5em; }
+
+/* ---------- Instalação (setup clássico) ---------- */
+.setup-bg { height: 100%; display: grid; place-items: center; font: 14px 'Segoe UI', system-ui, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #3d2a8c, #120a46 60%, #06051f); }
+.win { width: min(720px, 94vw); height: min(520px, 92vh); display: flex; flex-direction: column; background: #fff;
+  box-shadow: 0 0 0 1px #888, 0 10px 40px #0008; }
+.win-title { height: 32px; display: flex; align-items: center; gap: 8px; padding-left: 8px; font-size: 13px; border-bottom: 1px solid #eee; }
+.win-title button { height: 100%; border: 0; background: none; }
+.win-title .back { width: 32px; font-size: 16px; }
+.win-title .x { margin-left: auto; width: 46px; }
+.win-title .x:hover { background: #e81123; color: #fff; }
+.win-body { flex: 1; padding: 24px 40px; display: flex; flex-direction: column; gap: 14px; overflow: auto; color: #000; }
+.win-body h3 { font-size: 20px; font-weight: 400; color: #003399; }
+.win-body a { color: #0066cc; cursor: pointer; text-decoration: underline; }
+.win-body .foot button, .win-body #newbox button { padding: 4px 20px; min-width: 90px; background: #e1e1e1; border: 1px solid #adadad; }
+.foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.form label { display: grid; grid-template-columns: 230px 1fr; align-items: center; margin: 8px 0; }
+select, input { font: inherit; padding: 3px; }
+.center { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.muted { color: #666; font-size: 12px; }
+.err { color: #c00; min-height: 1em; }
+.install-now { margin: auto; padding: 12px 40px; font-size: 18px; background: #e1e1e1; border: 1px solid #adadad; }
+.key { width: 100%; font-size: 16px; letter-spacing: 1px; }
+table.list { width: 100%; border-collapse: collapse; border: 1px solid #ccc; }
+.list th { text-align: left; font-weight: 400; color: #555; border-bottom: 1px solid #ccc; padding: 3px 6px; }
+.list td { padding: 3px 6px; }
+.list tbody tr { cursor: pointer; }
+.list tr.sel td { background: #cce8ff; }
+.tools { display: flex; gap: 16px; flex-wrap: wrap; }
+.license { flex: 1; min-height: 150px; overflow: auto; border: 1px solid #ccc; padding: 8px; font-size: 12px; white-space: pre-wrap; user-select: text; }
+.choice { display: block; width: 100%; text-align: left; padding: 12px; border: 1px solid transparent; background: none; }
+.choice:hover { border-color: #cce8ff; background: #f0f8ff; }
+.choice b { display: block; font-size: 16px; font-weight: 400; color: #003399; }
+.steps li { list-style: none; padding: 3px 0; color: #888; }
+.steps .done { color: #000; }
+.steps .done::before { content: '✔ '; color: #0a0; }
+.steps .cur { color: #000; font-weight: 600; }
+.bar { height: 6px; background: #ddd; }
+.bar i { display: block; height: 100%; width: 0; background: #06b025; }
+
+/* ---------- OOBE ---------- */
+.oobe { height: 100%; display: grid; place-items: center; font: 14px 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #d8e6f7, #c7d9f2); }
+.oobe-card { width: min(960px, 94vw); height: min(600px, 90vh); display: flex; overflow: hidden; background: #fff;
+  border-radius: 10px; box-shadow: 0 8px 40px #0002; }
+.oobe-art { flex: 1; display: grid; place-items: center; font-size: 120px; background: linear-gradient(160deg, #f3f7fd, #e3edf9); }
+.oobe-panel { flex: 1; padding: 48px 40px 32px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+.oobe h1 { font-size: 26px; font-weight: 600; }
+.oobe a { color: #0067c0; cursor: pointer; }
+.oobe input, .oobe select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-bottom: 2px solid #0067c0; border-radius: 4px; font: inherit; }
+.oobe button { padding: 7px 24px; border-radius: 4px; border: 1px solid #ccc; background: #fbfbfb; }
+.oobe button.pri { background: #0067c0; color: #fff; border-color: #0067c0; }
+.oobe-btns { margin-top: auto; display: flex; justify-content: flex-end; gap: 8px; }
+.opts { border: 1px solid #ddd; border-radius: 6px; overflow: auto; max-height: 260px; }
+.opt { padding: 10px 14px; cursor: pointer; }
+.opts .opt:hover { background: #f3f3f3; }
+.opts .opt.sel { background: #e5f1fb; box-shadow: inset 3px 0 #0067c0; }
+.priv label { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+.priv input { width: auto; }
+.hi { height: 100%; display: grid; place-items: center; color: #fff; font: 300 40px 'Segoe UI', system-ui, sans-serif;
+  background: #0a1a3a; animation: hue 6s infinite alternate; }
+.hi p { animation: fade 1.2s; }
+@keyframes hue { to { background: #2a0d4a; } }
+@keyframes fade { from { opacity: 0; } }
+
+/* ---------- Tela de bloqueio / desktop ---------- */
+.desk, .lock, .desk-bg { background: radial-gradient(ellipse at 60% 110%, #1e6fd9 0, #0d3b8c 40%, #071a45 80%); }
+.lock { height: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 12vh; color: #fff;
+  font-family: 'Segoe UI', system-ui, sans-serif; cursor: pointer; }
+.lock .time { font-size: 96px; font-weight: 600; }
+.lock .date { font-size: 22px; }
+.login { justify-content: center; padding: 0; gap: 14px; cursor: default; }
+.login input { width: 280px; padding: 8px 10px; border: 0; border-radius: 4px; font: inherit; }
+.login button { padding: 6px 30px; border: 0; border-radius: 4px; background: #ffffff33; color: #fff; }
+.avatar { width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; font-size: 60px; background: #ffffff33; }
+.desk { height: 100%; position: relative; color: #fff; font: 13px 'Segoe UI', system-ui, sans-serif; }
+.dicon { position: absolute; top: 12px; left: 12px; width: 76px; text-align: center; font-size: 36px; }
+.dicon span { display: block; font-size: 12px; }
+.taskbar { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: flex; justify-content: center; align-items: center;
+  gap: 6px; background: #202020e6; }
+.taskbar button { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 4px; background: none; color: #fff; font-size: 20px; }
+.taskbar button:hover { background: #fff2; }
+.tray { position: absolute; right: 12px; text-align: right; font-size: 12px; }
+.start { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); width: min(560px, 94vw); height: min(520px, 80vh);
+  display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 8px; background: #2b2b2bf2; }
+.start input { padding: 8px 12px; border: 0; border-radius: 16px; background: #1f1f1f; color: #fff; }
+.sm-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; text-align: center; font-size: 28px; }
+.sm-grid span { display: block; font-size: 11px; }
+.sm-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid #444; }
+.sm-foot button { padding: 6px 10px; border: 0; border-radius: 4px; background: none; color: #fff; }
+.sm-foot button:hover { background: #fff2; }
+.hidden { display: none; }
+
+/* ---------- Windows 10: barra de tarefas à esquerda ---------- */
+.w10 .taskbar { justify-content: flex-start; padding-left: 6px; }
+.w10 .start { left: 0; transform: none; border-radius: 0; }
+
+/* ---------- Ubuntu ---------- */
+.grub { height: 100%; padding: 40px 60px; background: #000; color: #aaa; font: 16px/1.5 Consolas, 'Courier New', monospace; white-space: pre-wrap; }
+.g-title { text-align: center; margin-bottom: 16px; }
+.g-box { min-height: 50%; padding: 8px; border: 1px solid #aaa; }
+.g-box .sel { background: #aaa; color: #000; }
+.g-help { margin-top: 16px; }
+.ubu-boot { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 70px; background: #000; }
+.ubu-logo { display: flex; align-items: center; gap: 12px; color: #fff; font: 300 44px 'Ubuntu', 'Segoe UI', sans-serif; }
+.ubu-dot { width: 44px; height: 44px; border-radius: 50%; background: #e95420; }
+.ubu-desk { height: 100%; position: relative; display: grid; place-items: center; font: 14px 'Ubuntu', 'Segoe UI', system-ui, sans-serif;
+  background: linear-gradient(135deg, #2c001e, #77216f 45%, #e95420); }
+.u-win { width: min(820px, 94vw); height: min(560px, 88vh); display: flex; flex-direction: column; background: #fafafa; border-radius: 12px;
+  box-shadow: 0 10px 40px #0008; overflow: hidden; }
+.u-title { position: relative; height: 42px; display: grid; place-items: center; font-weight: 600; background: #ebebeb; }
+.u-x { position: absolute; right: 8px; top: 8px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: #d6d6d6; }
+.u-body { flex: 1; padding: 24px 48px; display: flex; flex-direction: column; gap: 12px; overflow: auto; }
+.u-body h2 { font-size: 24px; font-weight: 400; }
+.u-body input:not([type=radio]):not([type=checkbox]), .u-body select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; }
+.u-radio { display: block; padding: 8px 0; cursor: pointer; }
+.u-radio small { color: #666; margin-left: 22px; }
+.u-form label { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 8px; margin: 4px 0; }
+.u-sum td { padding: 4px 16px 4px 0; }
+.u-sum td:first-child { color: #666; }
+.u-slide { align-items: center; justify-content: center; text-align: center; }
+.u-icon { font-size: 90px; }
+.u-foot { display: flex; justify-content: space-between; gap: 8px; padding: 14px 24px; border-top: 1px solid #e3e3e3; }
+.u-foot button, .u-login button { padding: 8px 22px; border: 1px solid #ccc; border-radius: 6px; background: #fff; }
+.u-foot .u-pri { background: #e95420; color: #fff; border-color: #e95420; }
+.u-top { position: absolute; top: 0; left: 0; right: 0; height: 28px; display: flex; justify-content: space-between; align-items: center;
+  padding: 0 10px; background: #000; color: #fff; font-size: 13px; text-align: center; }
+.u-top #clk br { display: none; }
+.u-top button { border: 0; background: none; color: #fff; }
+.u-home { place-items: initial; }
+.u-dock { position: absolute; left: 8px; top: 40px; bottom: 8px; width: 60px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 8px 0; border-radius: 14px; background: #0007; }
+.u-dock button { width: 46px; height: 46px; border: 0; border-radius: 10px; background: none; color: #fff; font-size: 26px; }
+.u-dock button:hover { background: #fff2; }
+.u-dock button:last-child { margin-top: auto; font-size: 12px; }
+.u-menu { position: absolute; right: 8px; top: 34px; display: flex; flex-direction: column; padding: 6px; border-radius: 10px; background: #2b2b2b; }
+.u-menu button { padding: 8px 20px; border: 0; border-radius: 6px; background: none; color: #fff; text-align: left; }
+.u-menu button:hover { background: #fff2; }
+.u-hint { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 8px 16px; border-radius: 8px; background: #0008; color: #fff; }
+.u-login { height: 100%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: #2c2c2c; color: #fff; font: 14px 'Ubuntu', 'Segoe UI', sans-serif; }
+.u-login input { width: 260px; padding: 8px 10px; border: 0; border-radius: 6px; font: inherit; }
